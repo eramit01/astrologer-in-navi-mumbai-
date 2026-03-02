@@ -8,6 +8,7 @@ import { CONTACT_INFO } from "@/lib/constants";
 
 // Image imports (assuming they are placed in public/images or similar, using absolute paths for now as they are artifacts)
 // In a real app, these would be moved to public/ and referenced as /images/...
+
 const SLIDES = [
     {
         id: 1,
@@ -38,6 +39,7 @@ const SLIDES = [
 export default function HeroSlider() {
     const [currentSlide, setCurrentSlide] = useState(0);
     const [isPaused, setIsPaused] = useState(false);
+    const activeSlide = SLIDES[currentSlide];
 
     const nextSlide = useCallback(() => {
         setCurrentSlide((prev) => (prev + 1) % SLIDES.length);
@@ -83,15 +85,55 @@ export default function HeroSlider() {
                             <img
                                 src={slide.image}
                                 alt={slide.headline}
-                                className="w-full h-full object-fill md:object-cover"
+                                className="w-full h-full object-cover object-center"
                             />
                         </div>
                     </div>
-
-                    {/* Content Overlay - Removed as per request */}
-                    {/* <div className="absolute inset-0 z-20 flex items-center"> ... </div> */}
                 </div>
             ))}
+
+            {/* Dark gradient overlay for better text readability */}
+            <div className="pointer-events-none absolute inset-0 z-20 bg-gradient-to-r from-black/70 via-black/40 to-black/10" />
+
+            {/* Text & CTA overlay */}
+            <div className="absolute inset-0 z-30 flex items-center">
+                <div className="w-full">
+                    <div className="max-w-6xl mx-auto px-4 md:px-6 lg:px-8 flex flex-col lg:flex-row items-center lg:items-start justify-between gap-8">
+                        <div className="max-w-xl text-center lg:text-left text-white space-y-4">
+                            <p className="text-xs md:text-sm font-semibold tracking-[0.2em] uppercase text-orange-200">
+                                Trusted Astrologer in Navi Mumbai
+                            </p>
+                            <h1 className="text-2xl md:text-4xl lg:text-5xl font-bold leading-tight drop-shadow-sm">
+                                {activeSlide.headline}
+                            </h1>
+                            <p className="text-sm md:text-lg text-gray-100/90 font-medium">
+                                {activeSlide.subtext}
+                            </p>
+                            <p className="hidden md:block text-xs md:text-sm text-gray-200/90">
+                                30+ Years of Vedic astrology experience • Genuine remedies • 100% privacy & trust
+                            </p>
+
+                            <div className="mt-4 md:mt-6 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3">
+                                <Link
+                                    href={activeSlide.cta1.href}
+                                    className="inline-flex items-center justify-center gap-2 rounded-full bg-orange-500 px-6 md:px-8 py-2.5 md:py-3 text-sm md:text-base font-bold text-white shadow-lg shadow-orange-500/30 hover:bg-orange-600 hover:-translate-y-0.5 hover:shadow-xl transition-all"
+                                >
+                                    <activeSlide.cta1.icon className="h-4 w-4 md:h-5 md:w-5" />
+                                    <span>{activeSlide.cta1.text}</span>
+                                </Link>
+                                <Link
+                                    href={activeSlide.cta2.href}
+                                    target={activeSlide.cta2.href.startsWith("http") ? "_blank" : undefined}
+                                    className="inline-flex items-center justify-center gap-2 rounded-full bg-white/90 px-6 md:px-8 py-2.5 md:py-3 text-sm md:text-base font-semibold text-gray-900 hover:bg-white hover:-translate-y-0.5 shadow-md hover:shadow-lg transition-all"
+                                >
+                                    <activeSlide.cta2.icon className="h-4 w-4 md:h-5 md:w-5 text-orange-500" />
+                                    <span>{activeSlide.cta2.text}</span>
+                                </Link>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
 
             {/* Navigation Arrows */}
             <button
